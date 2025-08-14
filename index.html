@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Empire MMA | Home</title>
+  <link rel="stylesheet" href="style.css">
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    integrity="sha512-pap…(full hash)…=="
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  />
+</head>
+<body>
+<header class="header2">
+  <div class="header2__inner">
+    <a href="index.html" class="header2__brand">
+      <img src="pics/logo.png" alt="Empire MMA" class="header2__logo">
+    </a>
+
+    <button class="nav2-toggle" aria-expanded="false" aria-controls="nav2-menu" aria-label="Toggle menu">
+      <span class="nav2-bar"></span>
+      <span class="nav2-bar"></span>
+      <span class="nav2-bar"></span>
+    </button>
+
+    <nav id="nav2-menu" class="nav2" hidden>
+      <ul class="nav2-list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="coaches.html">Coaches</a></li>
+        <li><a href="roster.html">Fighters</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <!-- add/remove items as needed -->
+      </ul>
+    </nav>
+  </div>
+</header>
+
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <img src="pics/logo.png" alt="Empire MMA Logo" class="hero__logo" />
+    <h1 class="hero__title">
+      <span>E</span><span>M</span><span>P</span><span>I</span><span>R</span><span>E</span>
+    </h1>
+    <div class="about-hero">
+      <p class="about__subtitle">Welcome to Empire MMA</p>
+      <h2 class="about__heading">Train Like a Champion</h2>
+      <p class="about__description">
+        We’re dedicated to pushing fighters to their limits with expert coaches
+        and next-gen facilities.
+      </p>
+      <div class="about__divider"></div>
+    </div>
+  </section>
+
+
+
+  <!-- ===== PANELS ===== -->
+  <section class="panels">
+    <a href="https://empirepromotions915.com" class="panel panel-mma"><h3>MMA</h3></a>
+    <a href="pics/box.jpg" class="panel panel-boxing"><h3>Boxing</h3></a>
+    <a href="https://epenforcers.mypixieset.com" class="panel panel-wrestling"><h3>Wrestling</h3></a>
+  </section>
+
+  <!-- ===== ABOUT ===== -->
+  <section class="about">
+    <div class="container">
+      <p class="about__subtitle">About Empire MMA</p>
+      <h2 class="about__heading">Our Mission</h2>
+      <p class="about__description">
+        Empire MMA is committed to developing fighters of all levels through
+        personalized coaching, cutting-edge equipment, and a community that
+        thrives on grit and respect.
+      </p>
+      <div class="about__divider"></div>
+    </div>
+  </section>
+
+    <!-- ===== WEEKLY SCHEDULE ===== -->
+  <section class="weekly-schedule">
+    <figure>
+      <figcaption class="schedule-caption">Our Weekly Training Schedule</figcaption>
+      <img
+        src="pics/schedule.jpg"
+        alt="Empire MMA Weekly Training Schedule"
+        class="schedule-img"
+      />
+    </figure>
+  </section>
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <div class="footer-content">
+      <div class="footer-logo">
+        <img src="pics/logo.png" alt="Empire MMA Logo">
+      </div>
+      <ul class="social-links">
+        <li><a href="https://www.instagram.com/epempiremma/?hl=en" aria-label="Instagram"><i class="fab fa-instagram"></i></a></li>
+        <li><a href="https://www.youtube.com/@EmpirePromotions915" aria-label="YouTube"><i class="fab fa-youtube"></i></a></li>
+      </ul>
+      <ul class="contact-info">
+        <li><i class="fas fa-phone"></i> <a href="tel:+19152763357">(915) 276‑3357</a></li>
+        <li><i class="fas fa-envelope"></i> <a href="mailto:empirepromotions915@gmail.com">empirepromotions915@gmail.com</a></li>
+        <li><i class="fas fa-map-marker-alt"></i> <a href="https://goo.gl/maps/..." target="_blank" rel="noopener">4814 Montana Ave, El Paso, TX 79903</a></li>
+      </ul>
+    </div>
+    <p class="footer-copy">© 2025 Empire Promotions. All Rights Reserved.</p>
+  </footer>
+
+<script>
+  (function(){
+    const btn = document.querySelector('.nav2-toggle');
+    const nav = document.getElementById('nav2-menu');
+    if (!btn || !nav) return;
+
+    btn.addEventListener('click', () => {
+      const open = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!open));
+      if (open) {
+        nav.setAttribute('hidden', '');
+        document.body.classList.remove('nav2-open');
+      } else {
+        nav.removeAttribute('hidden');
+        document.body.classList.add('nav2-open');
+      }
+    });
+
+    // Close on link click (mobile)
+    nav.addEventListener('click', (e) => {
+      const a = e.target.closest('a');
+      if (!a) return;
+      if (window.matchMedia('(max-width: 767px)').matches) {
+        btn.setAttribute('aria-expanded', 'false');
+        nav.setAttribute('hidden', '');
+        document.body.classList.remove('nav2-open');
+      }
+    });
+  })();
+</script>
+
+</body>
+</html>

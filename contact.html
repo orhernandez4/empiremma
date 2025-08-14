@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Empire MMA | Contact</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Russo+One&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <!-- ===== HEADER / NAV (Overlay Nav v2) ===== -->
+  <header class="header2">
+    <div class="header2__inner">
+      <a href="index.html" class="header2__brand">
+        <img src="pics/logo.png" alt="Empire MMA" class="header2__logo">
+      </a>
+
+      <button class="nav2-toggle" aria-expanded="false" aria-controls="nav2-menu" aria-label="Toggle menu">
+        <span class="nav2-bar"></span>
+        <span class="nav2-bar"></span>
+        <span class="nav2-bar"></span>
+      </button>
+
+      <nav id="nav2-menu" class="nav2" hidden>
+        <ul class="nav2-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="coaches.html">Coaches</a></li>
+          <li><a href="roster.html">Fighters</a></li>
+          <li><a href="schedule.html">Schedule</a></li>
+          <li><a href="contact.html" class="active">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="about" id="contact">
+    <div class="container">
+      <p class="about__subtitle">Get In Touch</p>
+      <h2 class="about__heading">Contact Us</h2>
+      <p class="about__description">Have questions or want to join the fight? Drop us a message below and we'll get back to you ASAP!</p>
+      <div class="about__divider"></div>
+
+      <form action="https://formspree.io/f/xwpqyvqd" method="POST" class="contact-form">
+        <div class="form-group">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" placeholder="Your Name" required />
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" required />
+        </div>
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="5" placeholder="Your Message..." required></textarea>
+        </div>
+        <button type="submit" class="btn">Send Message</button>
+      </form>
+    </div>
+  </section>
+
+    <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <div class="footer-content">
+      <div class="footer-logo">
+        <img src="pics/logo.png" alt="Empire MMA Logo">
+      </div>
+      <ul class="social-links">
+        <li><a href="https://www.instagram.com/epempiremma/?hl=en" aria-label="Instagram"><i class="fab fa-instagram"></i></a></li>
+        <li><a href="https://www.youtube.com/@EmpirePromotions915" aria-label="YouTube"><i class="fab fa-youtube"></i></a></li>
+      </ul>
+      <ul class="contact-info">
+        <li><i class="fas fa-phone"></i> <a href="tel:+19152763357">(915) 276‑3357</a></li>
+        <li><i class="fas fa-envelope"></i> <a href="mailto:empirepromotions915@gmail.com">empirepromotions915@gmail.com</a></li>
+        <li><i class="fas fa-map-marker-alt"></i> <a href="https://goo.gl/maps/..." target="_blank" rel="noopener">4814 Montana Ave, El Paso, TX 79903</a></li>
+      </ul>
+    </div>
+    <p class="footer-copy">© 2025 Empire Promotions. All Rights Reserved.</p>
+  </footer>
+  <!-- Overlay Nav v2 script -->
+  <script>
+    (function(){
+      const btn = document.querySelector('.nav2-toggle');
+      const nav = document.getElementById('nav2-menu');
+      if (!btn || !nav) return;
+
+      btn.addEventListener('click', () => {
+        const open = btn.getAttribute('aria-expanded') === 'true';
+        btn.setAttribute('aria-expanded', String(!open));
+        if (open) {
+          nav.setAttribute('hidden', '');
+          document.body.classList.remove('nav2-open');
+        } else {
+          nav.removeAttribute('hidden');
+          document.body.classList.add('nav2-open');
+        }
+      });
+
+      // Close on link tap (mobile only)
+      nav.addEventListener('click', (e) => {
+        if (!e.target.closest('a')) return;
+        if (window.matchMedia('(max-width: 767px)').matches) {
+          btn.setAttribute('aria-expanded', 'false');
+          nav.setAttribute('hidden', '');
+          document.body.classList.remove('nav2-open');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <title>Coaches</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Russo+One&display=swap" rel="stylesheet" />
+</head>
+<body class="roster-page">
+  <!-- ===== HEADER / NAV (Overlay Nav v2) ===== -->
+  <header class="header2">
+    <div class="header2__inner">
+      <a href="index.html" class="header2__brand">
+        <img src="pics/logo.png" alt="Empire MMA" class="header2__logo">
+      </a>
+
+      <button class="nav2-toggle" aria-expanded="false" aria-controls="nav2-menu" aria-label="Toggle menu">
+        <span class="nav2-bar"></span>
+        <span class="nav2-bar"></span>
+        <span class="nav2-bar"></span>
+      </button>
+
+      <nav id="nav2-menu" class="nav2" hidden>
+        <ul class="nav2-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="coaches.html" class="active">Coaches</a></li>
+          <li><a href="roster.html">Fighters</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container">
+    <h1>Our Coaches</h1>
+
+    <section class="roster-section">
+      <div class="roster-grid">
+
+        <div class="fighter-card">
+          <div class="fighter-info-box">
+            <div class="fighter-text">
+              <div class="fighter-name">Charlie Vasquez</div>
+              <p><span>Role:</span> Head Coach</p>
+              <p><span>Specialty:</span> Wrestling & Takedown</p>
+              <p><span>Experience:</span> 15 Years</p>
+            </div>
+            <img src="pics/john-doe.png" alt="Charlie Vasquez" class="fighter-img" />
+          </div>
+        </div>
+
+        <div class="fighter-card">
+          <div class="fighter-info-box">
+            <div class="fighter-text">
+              <div class="fighter-name">Jackie Hout</div>
+              <p><span>Role:</span> Striking Coach</p>
+              <p><span>Specialty:</span> Boxing</p>
+              <p><span>Experience:</span> 10 Years</p>
+            </div>
+            <img src="pics/john-doe.png" alt="Jackie Hout" class="fighter-img" />
+          </div>
+        </div>
+
+        <div class="fighter-card">
+          <div class="fighter-info-box">
+            <div class="fighter-text">
+              <div class="fighter-name">Jesse Singleton</div>
+              <p><span>Role:</span> Wrestling Coach</p>
+              <p><span>Specialty:</span> Wrestling</p>
+              <p><span>Experience:</span> 10 Years</p>
+            </div>
+            <img src="pics/john-doe.png" alt="Jesse Singleton" class="fighter-img" />
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </div>
+
+  <!-- Overlay Nav v2 script -->
+  <script>
+    (function(){
+      const btn = document.querySelector('.nav2-toggle');
+      const nav = document.getElementById('nav2-menu');
+      if (!btn || !nav) return;
+
+      btn.addEventListener('click', () => {
+        const open = btn.getAttribute('aria-expanded') === 'true';
+        btn.setAttribute('aria-expanded', String(!open));
+        if (open) {
+          nav.setAttribute('hidden', '');
+          document.body.classList.remove('nav2-open');
+        } else {
+          nav.removeAttribute('hidden');
+          document.body.classList.add('nav2-open');
+        }
+      });
+
+      // Close on link tap (mobile only)
+      nav.addEventListener('click', (e) => {
+        if (!e.target.closest('a')) return;
+        if (window.matchMedia('(max-width: 767px)').matches) {
+          btn.setAttribute('aria-expanded', 'false');
+          nav.setAttribute('hidden', '');
+          document.body.classList.remove('nav2-open');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
